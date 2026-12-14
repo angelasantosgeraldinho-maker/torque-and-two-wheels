@@ -10,33 +10,114 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as EstoqueRouteImport } from './routes/estoque'
+import { Route as FinanciamentoRouteImport } from './routes/financiamento'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as TrocaRouteImport } from './routes/troca'
+import { Route as EstoqueSlugRouteImport } from './routes/estoque.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstoqueRoute = EstoqueRouteImport.update({
+  id: '/estoque',
+  path: '/estoque',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinanciamentoRoute = FinanciamentoRouteImport.update({
+  id: '/financiamento',
+  path: '/financiamento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrocaRoute = TrocaRouteImport.update({
+  id: '/troca',
+  path: '/troca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstoqueSlugRoute = EstoqueSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => EstoqueRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/estoque': typeof EstoqueRouteWithChildren
+  '/financiamento': typeof FinanciamentoRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/troca': typeof TrocaRoute
+  '/estoque/$slug': typeof EstoqueSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/estoque': typeof EstoqueRouteWithChildren
+  '/financiamento': typeof FinanciamentoRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/troca': typeof TrocaRoute
+  '/estoque/$slug': typeof EstoqueSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/estoque': typeof EstoqueRouteWithChildren
+  '/financiamento': typeof FinanciamentoRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/troca': typeof TrocaRoute
+  '/estoque/$slug': typeof EstoqueSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/contato'
+    | '/estoque'
+    | '/financiamento'
+    | '/privacidade'
+    | '/troca'
+    | '/estoque/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contato'
+    | '/estoque'
+    | '/financiamento'
+    | '/privacidade'
+    | '/troca'
+    | '/estoque/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/contato'
+    | '/estoque'
+    | '/financiamento'
+    | '/privacidade'
+    | '/troca'
+    | '/estoque/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContatoRoute: typeof ContatoRoute
+  EstoqueRoute: typeof EstoqueRouteWithChildren
+  FinanciamentoRoute: typeof FinanciamentoRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  TrocaRoute: typeof TrocaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +129,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estoque': {
+      id: '/estoque'
+      path: '/estoque'
+      fullPath: '/estoque'
+      preLoaderRoute: typeof EstoqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/financiamento': {
+      id: '/financiamento'
+      path: '/financiamento'
+      fullPath: '/financiamento'
+      preLoaderRoute: typeof FinanciamentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/troca': {
+      id: '/troca'
+      path: '/troca'
+      fullPath: '/troca'
+      preLoaderRoute: typeof TrocaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estoque/$slug': {
+      id: '/estoque/$slug'
+      path: '/$slug'
+      fullPath: '/estoque/$slug'
+      preLoaderRoute: typeof EstoqueSlugRouteImport
+      parentRoute: typeof EstoqueRoute
+    }
   }
 }
 
+interface EstoqueRouteChildren {
+  EstoqueSlugRoute: typeof EstoqueSlugRoute
+}
+
+const EstoqueRouteChildren: EstoqueRouteChildren = {
+  EstoqueSlugRoute: EstoqueSlugRoute,
+}
+
+const EstoqueRouteWithChildren =
+  EstoqueRoute._addFileChildren(EstoqueRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContatoRoute: ContatoRoute,
+  EstoqueRoute: EstoqueRouteWithChildren,
+  FinanciamentoRoute: FinanciamentoRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  TrocaRoute: TrocaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
